@@ -1,32 +1,23 @@
 {
-  "name": "oeanga",
+  "name": "my-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@chakra-ui/next-js": "^2.2.0",
-    "@chakra-ui/react": "^2.8.2",
-    "@emotion/react": "^11.13.3",
-    "@emotion/styled": "^11.13.0",
-    "framer-motion": "^11.5.6",
-    "jotai": "^2.10.0",
-    "js-base64": "^3.7.7",
-    "lodash-es": "^4.17.21",
-    "next": "14.2.13",
-    "react": "^18",
-    "react-dom": "^18",
-    "uuid": "^10.0.0"
+    "@napi-rs/canvas": "^0.1.65",
+    "@napi-rs/canvas-darwin-arm64": "^0.1.65",
+    "next": "15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.13",
-    "postcss": "^8.4.47",
-    "tailwindcss": "^3.4.12"
+    "@eslint/eslintrc": "^3",
+    "eslint": "^9",
+    "eslint-config-next": "15.1.6"
   }
 }

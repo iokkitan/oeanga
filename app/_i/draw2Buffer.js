@@ -10,10 +10,35 @@ GlobalFonts.registerFromPath(
   "Iansui"
 );
 
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  let isFirst = true;
+  let line = "";
+
+  function alreadyExceeds(segment) {
+    const { width: testWidth } = ctx.measureText(line + segment + " ");
+    return maxWidth < testWidth && !isFirst;
+  }
+  for (const segment of text.split(" ")) {
+    if (alreadyExceeds(segment)) {
+      ctx.fillText(line, x, y);
+      line = segment + " ";
+      y += lineHeight;
+    } else if (/\n$/.test(segment)) {
+      ctx.fillText(line + segment, x, y);
+      line = "";
+      y += lineHeight;
+    } else {
+      line = line + segment + " ";
+    }
+    isFirst = false;
+  }
+  ctx.fillText(line, x, y);
+}
+
 export async function draw2Buffer(image, title, text) {
   // Canvas settings
-  const width = 800;
-  const height = 600;
+  const width = 1200;
+  const height = 630;
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext("2d");
 
@@ -23,17 +48,17 @@ export async function draw2Buffer(image, title, text) {
 
   // Load and draw header image
   const logo = await loadImage(image);
-  ctx.drawImage(logo, 0, 0, width, 150);
+  ctx.drawImage(logo, 130, 470, 950, 120);
 
   // Title text
-  ctx.font = "bold 36px Iansui";
+  ctx.font = "bold 84px Iansui";
   ctx.fillStyle = "#000000";
-  ctx.fillText(title, 50, 200);
+  wrapText(ctx, title, 60, 100, 1080, 100);
 
   // Body text
-  ctx.font = "24px Iansui";
+  ctx.font = "36px Iansui";
   ctx.fillStyle = "#333333";
-  ctx.fillText(text, 50, 250, width - 100); // Wrapping text
+  wrapText(ctx, text, 40, 200, 1120, 50);
 
   // Convert canvas to image
   return canvas.toBuffer("image/png");

@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverExternalPackages: ['@napi-rs/canvas'],
+  experimental: {
+    optimizePackageImports: ["@chakra-ui/react"],
+  },
+  serverExternalPackages: ["@napi-rs/canvas"],
 };
 
 export default nextConfig;

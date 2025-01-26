@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { draw2Buffer } from "@/app/_i/draw2Buffer";
 
-export async function GET(request, { params: { slug } }) {
+export async function GET(request, { params } ) {
+  const { slug } = await params;
   const searchParams = new URLSearchParams(decodeURIComponent(slug));
   const image = searchParams.get("image");
   const title = searchParams.get("title");
